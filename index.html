@@ -3,52 +3,61 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>createIdleScript</title>
+    <title>Element Timing API</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
     <script type="module" src="/main-1.mjs"></script>
   </head>
   <body>
     <header>
-      <h1>Demo: createIdleScript</h1>
+      <h1>Demo: Element Timing API</h1>
     </header>
     <main>
       <div class="config">
         <div class="instructions">
           <h2>Instructions</h2>
           <ol>
-            <li>Use the controls below to add blocking time.</li>
-            <li>Notice that when the main thread is busy, tasks are not executed immediately.</li>
-            <li>Use the checkbox to guarantee that the task is executed before the next one is queued (<i>Urgent</i>).</li>
+            <li>
+              Check the console to see the performance entries for elements
+              containing the <code>elementtiming</code> attribute.
+            </li>
           </ol>
         </div>
       </div>
-      <h2>Introduce periodic main thread blocking</h2>
-      <div class="control">
-        <div class="range">
-          <label>Frequency</label>
-          <input
-            id="periodic-blocking-amount"
-            type="range"
-            value="0"
-            min="0"
-            max="3000"
+      <div>
+        <div>
+          <p elementtiming="text">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras
+            convallis tincidunt est nec pharetra. Sed fermentum, diam vel
+            euismod fermentum, lorem dolor pellentesque nisi, quis vehicula
+            dolor erat molestie dui. Integer a vestibulum metus. Mauris ac magna
+            mattis, faucibus sapien et, cursus quam. Fusce commodo auctor magna
+            eu consequat. In ut arcu vitae magna interdum consequat sed sed
+            urna. Maecenas malesuada euismod condimentum. Cras erat neque,
+            accumsan non sem ac, bibendum imperdiet quam. Sed tincidunt non leo
+            venenatis ornare. Vivamus eu sapien a nulla auctor eleifend ac at
+            justo. Vivamus ullamcorper varius lacus, eget auctor ante ultricies
+            vitae. Quisque nec semper ligula.
+          </p>
+        </div>
+        <div>
+          <img
+            alt=""
+            src="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
+            elementtiming="image"
           />
-          <span class="low">Never</span>
-          <span class="high">Often</span>
+        </div>
+        <div class="block" elementtiming="div">
         </div>
       </div>
-      <div class="control">
-        <label><input type="checkbox" id="is-urgent" />Is Urgent?</label>
-      </div>
-      <div>
-        <table id="results">
-          <tr>
-            <th>Task</th>
-            <th>Start Time</th>
-          </tr>
-        </table>
-      </div>
     </main>
+    <script>
+      const observer = new PerformanceObserver((list) => {
+        list.getEntries().forEach((entry) => {
+          console.log(entry);
+        });
+      });
+      observer.observe({ type: "element", buffered: true });
+    </script>
   </body>
 </html>

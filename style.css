@@ -116,3 +116,9 @@ input[type=text] {
   padding: 0.5rem 0.75rem;
   margin-bottom: 0.5rem;
 }
+
+.block {
+  height: 300px;
+  width: 300px;
+  background-color: palegreen;
+}
