@@ -6,7 +6,6 @@
     <title>Element Timing API</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
-    <script type="module" src="/main-1.mjs"></script>
   </head>
   <body>
     <header>
@@ -47,7 +46,21 @@
             elementtiming="image"
           />
         </div>
-        <div class="block" elementtiming="div">
+        <div class="block" elementtiming="block">
+          Hello World!
+        </div>
+        <div class="block" elementtiming="block-span">
+          <span>Hello World!</span>
+        </div>
+        <div class="block" elementtiming="block-p">
+          <p>Hello World!</p>
+        </div>
+        <div class="block" elementtiming="block-p-inline">
+          <p style="display:inline;">Hello World!</p>
+        </div>
+        <div class="block gradient" elementtiming="block-gradient">
+        </div>
+        <div class="block image" elementtiming="block-image">
         </div>
       </div>
     </main>
