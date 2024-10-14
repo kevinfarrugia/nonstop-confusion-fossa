@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Element Timing API</title>
+    <title>Animating Height using calc-size</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <header>
-      <h1>Demo: Element Timing API</h1>
+      <h1>Demo: Animating Height using calc-size</h1>
     </header>
     <main>
       <div class="config">
@@ -17,15 +17,20 @@
           <h2>Instructions</h2>
           <ol>
             <li>
-              Check the console to see the performance entries for elements
-              containing the <code>elementtiming</code> attribute.
+              Click the button and observe the height animation.
+            </li>
+            <li>
+              Check the DevTools performance panel to check for layout shifts related to the height animation.
             </li>
           </ol>
         </div>
       </div>
       <div>
         <div>
-          <p elementtiming="text">
+          <button id="btn">
+            Click Me
+          </button>
+          <p id="text" class="accordion">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras
             convallis tincidunt est nec pharetra. Sed fermentum, diam vel
             euismod fermentum, lorem dolor pellentesque nisi, quis vehicula
@@ -43,34 +48,22 @@
           <img
             alt=""
             src="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
-            elementtiming="image"
+            width="600"
+            height="900"
           />
         </div>
-        <div class="block" elementtiming="block">
+        <div class="block">
           Hello World!
-        </div>
-        <div class="block" elementtiming="block-span">
-          <span>Hello World!</span>
-        </div>
-        <div class="block" elementtiming="block-p">
+        </div>    
+        <div class="block">
           <p>Hello World!</p>
-        </div>
-        <div class="block" elementtiming="block-p-inline">
-          <p style="display:inline;">Hello World!</p>
-        </div>
-        <div class="block gradient" elementtiming="block-gradient">
-        </div>
-        <div class="block image" elementtiming="block-image">
-        </div>
+        </div>        
       </div>
     </main>
     <script>
-      const observer = new PerformanceObserver((list) => {
-        list.getEntries().forEach((entry) => {
-          console.log(entry);
-        });
+      document.getElementById("btn").addEventListener("click", () => {
+        document.getElementById("text").classList.toggle("open");
       });
-      observer.observe({ type: "element", buffered: true });
     </script>
   </body>
 </html>
