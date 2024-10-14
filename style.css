@@ -131,7 +131,7 @@ input[type="text"] {
 }
 
 .accordion.open {
-  height: 500px;
+  height: calc-size(auto);
 }
 
 .accordion-transform {
@@ -143,4 +143,15 @@ input[type="text"] {
 
 .accordion-transform.open {
   transform: scaleY(1);
+}
+
+
+.accordion-height {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.5s ease-out;
+}
+
+.accordion-height.open {
+  height: 500px;
 }

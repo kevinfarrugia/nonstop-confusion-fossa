@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animating Height using calc-size</title>
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Demo: Animating Height using calc-size</h1>
+    </header>
+    <main>
+      <div class="config">
+        <div class="instructions">
+          <h2>Instructions</h2>
+          <ol>
+            <li>
+              Click the button and observe the height animation.
+            </li>
+            <li>
+              Check the DevTools performance panel to check for layout shifts related to the height animation.
+            </li>
+          </ol>
+        </div>
+      </div>
+      <div>
+        <div>
+          <button id="btn">
+            Click Me
+          </button>
+          <p id="text" class="accordion-height">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras
+            convallis tincidunt est nec pharetra. Sed fermentum, diam vel
+            euismod fermentum, lorem dolor pellentesque nisi, quis vehicula
+            dolor erat molestie dui. Integer a vestibulum metus. Mauris ac magna
+            mattis, faucibus sapien et, cursus quam. Fusce commodo auctor magna
+            eu consequat. In ut arcu vitae magna interdum consequat sed sed
+            urna. Maecenas malesuada euismod condimentum. Cras erat neque,
+            accumsan non sem ac, bibendum imperdiet quam. Sed tincidunt non leo
+            venenatis ornare. Vivamus eu sapien a nulla auctor eleifend ac at
+            justo. Vivamus ullamcorper varius lacus, eget auctor ante ultricies
+            vitae. Quisque nec semper ligula.
+          </p>
+        </div>
+        <div>
+          <img
+            alt=""
+            src="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
+            width="600"
+            height="900"
+          />
+        </div>
+        <div class="block">
+          Hello World!
+        </div>    
+        <div class="block">
+          <p>Hello World!</p>
+        </div>        
+      </div>
+    </main>
+    <script>
+      document.getElementById("btn").addEventListener("click", () => {
+        document.getElementById("text").classList.toggle("open");
+      });
+    </script>
+  </body>
+</html>
