@@ -3,67 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Animating Height using calc-size</title>
+    <title>Video LCP</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <header>
-      <h1>Demo: Animating Height using calc-size</h1>
+      <h1>Video LCP: No Poster</h1>
     </header>
     <main>
-      <div class="config">
-        <div class="instructions">
-          <h2>Instructions</h2>
-          <ol>
-            <li>
-              Click the button and observe the height animation.
-            </li>
-            <li>
-              Check the DevTools performance panel to check for layout shifts related to the height animation.
-            </li>
-          </ol>
-        </div>
+      <div>
+        <video controls width="960" height="540" autoplay muted>
+          <source src="https://cdn.glitch.global/d06cf6e6-a356-4aa2-a949-643f19c8b9b6/video-1920.webm?v=1730289617102" type="video/webm">
+          <source src="https://cdn.glitch.global/d06cf6e6-a356-4aa2-a949-643f19c8b9b6/video-1920.mp4?v=1730289617102" type="video/mp4">
+        </video>
       </div>
       <div>
-        <div>
-          <button id="btn">
-            Click Me
-          </button>
-          <p id="text" class="accordion">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras
-            convallis tincidunt est nec pharetra. Sed fermentum, diam vel
-            euismod fermentum, lorem dolor pellentesque nisi, quis vehicula
-            dolor erat molestie dui. Integer a vestibulum metus. Mauris ac magna
-            mattis, faucibus sapien et, cursus quam. Fusce commodo auctor magna
-            eu consequat. In ut arcu vitae magna interdum consequat sed sed
-            urna. Maecenas malesuada euismod condimentum. Cras erat neque,
-            accumsan non sem ac, bibendum imperdiet quam. Sed tincidunt non leo
-            venenatis ornare. Vivamus eu sapien a nulla auctor eleifend ac at
-            justo. Vivamus ullamcorper varius lacus, eget auctor ante ultricies
-            vitae. Quisque nec semper ligula.
+          <p>
+            Video by Michal Marek: https://www.pexels.com/video/waves-rushing-and-splashing-to-the-shore-1409899/
           </p>
-        </div>
-        <div>
-          <img
-            alt=""
-            src="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
-            width="600"
-            height="900"
-          />
-        </div>
-        <div class="block">
-          Hello World!
-        </div>    
-        <div class="block">
-          <p>Hello World!</p>
-        </div>        
       </div>
     </main>
-    <script>
-      document.getElementById("btn").addEventListener("click", () => {
-        document.getElementById("text").classList.toggle("open");
-      });
-    </script>
   </body>
 </html>
