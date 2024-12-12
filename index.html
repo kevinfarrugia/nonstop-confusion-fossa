@@ -3,27 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LCP candidate: div#placeholder</title>
+    <title>LCP candidate: Missing image</title>
     <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon" />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <main>
       <div>
-        <div class="search">
-          <input
-            class="input"
-            id="search"
-            type="text"
-            placeholder="This is a long placeholder. A very long placeholder."
-            disabled=""
-            value=""
-          />
-        </div>
-        <h2>
-          Hello, World!
-        </h2>
+        <h2>Hello, World!</h2>
+        <img
+          id="image-01"
+          src="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
+          alt="Photograph of buildings"
+          width="150"
+          height="275"
+        />
+        <img
+          id="image-02"
+          src="https://cdn.glitch.global/7195da6a-de72-4326-aa6f-b54ed4176d10/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965221"
+          alt="Photograph of buildings"
+          width="300"
+          height="450"
+        />
       </div>
     </main>
+    <script>
+      const image02 = document.getElementById("image-02");
+
+      setTimeout(() => {
+        image02.remove();
+      }, 1000);  
+    </script>
   </body>
 </html>
