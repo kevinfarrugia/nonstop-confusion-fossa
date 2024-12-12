@@ -13,26 +13,35 @@
         <h2>Hello, World!</h2>
         <img
           id="image-01"
-          src="/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965220"
+          src="https://cdn.glitch.global/a81f2129-fe3c-40bb-a5f0-35cf84c999fc/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1734016305259"
           alt="Photograph of buildings"
           width="150"
           height="275"
         />
         <img
           id="image-02"
-          src="/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1696594965221"
+          src="https://cdn.glitch.global/a81f2129-fe3c-40bb-a5f0-35cf84c999fc/mauro-lima-cuW4fDsRFL4-unsplash.jpg?v=1734016305251"
           alt="Photograph of buildings"
           width="300"
           height="450"
+          style="display:none"
         />
       </div>
     </main>
     <script>
       const image02 = document.getElementById("image-02");
 
-      setTimeout(() => {
-        image02.remove();
-      }, 1500);  
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          image02.style.display = "block";          
+          
+          requestAnimationFrame(() => {
+            setTimeout(() => {
+              image02.remove();
+            });
+          });
+        });
+      });
     </script>
   </body>
 </html>
